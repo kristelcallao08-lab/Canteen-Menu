@@ -126,7 +126,7 @@
     </style>
 </head>
 <body>
-    <!-- Navigation -->
+    
     <nav class="navbar navbar-expand-lg navbar-dark bg-adamson fixed-top shadow-sm">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="#home">
@@ -151,7 +151,6 @@
         </div>
     </nav>
 
-    <!-- HOME SECTION -->
     <section id="home" class="hero-bg pt-5 mt-5">
         <div class="container text-center py-5 text-white">
             <h1 class="display-4 fw-bold">Welcome to the Adamson Canteen!</h1>
@@ -161,7 +160,7 @@
         </div>
     </section>
 
-    <!-- MEALS SECTION -->
+   
     <section id="meals" class="bg-white">
         <div class="container">
             <div class="text-center mb-5"><h2 class="text-adamson section-title">🍚 Full Meals — Click to Add</h2></div>
@@ -231,7 +230,7 @@
         </div>
     </section>
 
-    <!-- SNACKS SECTION -->
+   
     <section id="snacks" class="bg-light">
         <div class="container">
             <div class="text-center mb-5"><h2 class="text-adamson section-title">🥪 Snacks & Merienda — Click to Add</h2></div>
@@ -295,7 +294,7 @@
         </div>
     </section>
 
-    <!-- DRINKS SECTION -->
+   
     <section id="drinks" class="bg-white">
         <div class="container">
             <div class="text-center mb-5"><h2 class="text-adamson section-title">🥤 Drinks — Click to Add</h2></div>
@@ -359,14 +358,14 @@
         </div>
     </section>
 
-    <!-- YOUR ORDER & CHECKOUT SECTION -->
+   
     <section id="order" class="bg-light">
         <div class="container">
             <div class="text-center mb-5"><h2 class="text-adamson section-title">🛒 Your Order & Checkout</h2></div>
             <div class="divider mb-5"></div>
             
             <div class="row">
-                <!-- CART SUMMARY -->
+               
                 <div class="col-lg-5 mb-4">
                     <div class="card shadow-sm border-0 cart-sticky">
                         <div class="card-body p-4">
@@ -381,7 +380,7 @@
                     </div>
                 </div>
 
-                <!-- CUSTOMER DETAILS -->
+               
                 <div class="col-lg-7">
                     <div class="card shadow-sm border-0">
                         <div class="card-body p-4">
@@ -413,7 +412,7 @@
         </div>
     </section>
 
-            <!-- Order Confirmation Modal -->
+           
             <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content border-0">
@@ -422,7 +421,7 @@
                             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body" id="orderDetails">
-                            <!-- Order details will show here -->
+                        
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -433,7 +432,7 @@
             </div>
     <a href="#order" id="cartBar" class="cart-bar btn btn-adamson shadow-lg py-3 fw-semibold d-none"></a>
 
-    <!-- FOOTER -->
+    
     <footer class="bg-adamson text-white py-4 text-center">
         <p class="mb-1 fw-semibold">Adamson University • Campus Canteen</p>
         <p class="small opacity-75 mb-0">📍 San Marcelino St., Ermita, Manila | 🕐 Mon–Sat: 7:00 AM – 5:00 PM</p>
@@ -441,7 +440,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Cart storage (saved in this browser so a refresh keeps the order)
+        
         let cart = [];
         let total = 0;
         try {
@@ -451,18 +450,18 @@
 
         const peso = n => '₱' + n.toFixed(2);
 
-        // Stops typed text from being read as HTML
+       
         const escapeHTML = text => text.replace(/[&<>"']/g, c =>
             ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-        // Add item to cart
+       
         function addToCart(name, price, btn) {
             const item = cart.find(i => i.name === name);
             if (item) item.qty++;
             else cart.push({ name, price, qty: 1 });
             updateCartDisplay();
 
-            // Visual feedback
+           
             clearTimeout(btn.resetTimer);
             btn.textContent = '✓ Added!';
             btn.classList.add('btn-added');
@@ -472,7 +471,7 @@
             }, 1000);
         }
 
-        // Update cart display, total, navbar badge and floating bar
+        
         function updateCartDisplay() {
             total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
             const count = cart.reduce((sum, i) => sum + i.qty, 0);
@@ -501,7 +500,7 @@
             try { localStorage.setItem('aduCart', JSON.stringify(cart)); } catch (e) {}
         }
 
-        // Show the floating bar only when there are items and checkout is off screen
+       
         function toggleCartBar() {
             const box = document.getElementById('order').getBoundingClientRect();
             const atCheckout = box.top < window.innerHeight * 0.75 && box.bottom > 0;
@@ -510,20 +509,20 @@
         window.addEventListener('scroll', toggleCartBar, { passive: true });
         window.addEventListener('resize', toggleCartBar);
 
-        // Change quantity
+       
         function changeQty(index, change) {
             cart[index].qty += change;
             if (cart[index].qty <= 0) cart.splice(index, 1);
             updateCartDisplay();
         }
 
-        // Remove single item
+        
         function removeItem(index) {
             cart.splice(index, 1);
             updateCartDisplay();
         }
 
-        // Clear entire cart
+       
         function clearCart() {
             if (cart.length && confirm('Clear all items from your order?')) {
                 cart = [];
@@ -531,14 +530,14 @@
             }
         }
 
-        // Submit order
+        
         function submitOrder() {
             const name = document.getElementById('customerName').value.trim();
             const contact = document.getElementById('customerContact').value.trim();
             const pickup = document.getElementById('pickupTime').value;
             const notes = document.getElementById('instructions').value.trim();
 
-            // Validation
+            
             if (cart.length === 0) { alert('Your cart is empty! Add some food first.'); return; }
             if (!name) { alert('Please enter your name!'); return; }
             if (!contact) { alert('Please enter your contact info!'); return; }
@@ -555,7 +554,7 @@
                 day: 'numeric', hour: '2-digit', minute: '2-digit'
             });
 
-            // Build order summary
+            
             document.getElementById('orderDetails').innerHTML = `
                 <p><strong>Thank you, ${escapeHTML(name)}!</strong></p>
                 <hr>
@@ -573,19 +572,19 @@
             `;
             bootstrap.Modal.getOrCreateInstance(document.getElementById('orderModal')).show();
 
-            // Clear form and cart
+            
             ['customerName', 'customerContact', 'pickupTime', 'instructions']
                 .forEach(id => document.getElementById(id).value = '');
             cart = [];
             updateCartDisplay();
         }
 
-        // Print order
+        
         function printOrder() {
             window.print();
         }
 
-        // Close the mobile menu after tapping a link
+       
         document.querySelectorAll('#navbarNav .nav-link').forEach(link =>
             link.addEventListener('click', () => {
                 const menu = document.getElementById('navbarNav');
